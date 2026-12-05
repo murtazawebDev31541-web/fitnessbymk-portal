@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Murtaza Khan | Fitness Coaching Portal (@fit_nessbymk)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <img src="/images/profile_pic.jpg" alt="Murtaza Khan" class="brand-avatar" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'">
+        <div class="brand-text">
+          <h1>fit_nessbymk</h1>
+          <span class="brand-badge">IFCA CERTIFIED COACH</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#programs">Coaching Programs</a>
+        <a href="#intake" class="btn btn-primary btn-sm btn-glow">Apply for Coaching</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="about">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i data-lucide="award" style="width:16px;height:16px;"></i>
+          IFCA Certified Personal Trainer &bull; Physique Specialist
+        </div>
+        <h1 class="hero-title">
+          YOUR FITNESS,<br>
+          <span>MY COMMITMENT.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Personalized physical & online coaching, evidence-based strength training, and tailored diet plans designed by Coach Murtaza Khan to transform your physique and mindset.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#intake" class="btn btn-primary btn-glow">
+            <i data-lucide="flame" style="width:18px;height:18px;"></i> Start Your Transformation
+          </a>
+          <a href="#programs" class="btn btn-outline">
+            <i data-lucide="dumbbell" style="width:18px;height:18px;"></i> Coaching Programs
+          </a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Custom Diet & Training</p>
+          </div>
+          <div class="stat-item">
+            <h3>IFCA</h3>
+            <p>Certified Trainer</p>
+          </div>
+          <div class="stat-item">
+            <h3>1-ON-1</h3>
+            <p>Dedicated Mentorship</p>
+          </div>
+          <div class="stat-item">
+            <h3>ELITE</h3>
+            <p>Physique Standard</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coach Profile Card -->
+      <div class="hero-visual">
+        <div class="coach-card">
+          <div class="coach-header">
+            <div class="coach-img-wrapper">
+              <img src="/images/profile_pic.jpg" alt="Murtaza Khan Coach" class="coach-main-avatar" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'">
+              <div class="verified-badge"><i data-lucide="check" style="width:14px;height:14px;"></i></div>
+            </div>
+            <div class="coach-info">
+              <h2>Murtaza Khan</h2>
+              <div class="handle">@fit_nessbymk</div>
+              <div class="coach-badges">
+                <span class="pill-badge">Strength Coach</span>
+                <span class="pill-badge">Diet Specialist</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="coach-bio-box">
+            <p><strong>Bio:</strong> IFCA Certified Fitness Coach | Physical &amp; Online Transformation Coaching + Personalized Diet Plans | <em>Your Fitness, My Commitment</em>. DM Now 💪</p>
+          </div>
+
+          <div class="coach-social-links">
+            <a href="https://www.instagram.com/fit_nessbymk?bqrl=MTJmaGFuZndsMGpraw==" target="_blank" rel="noopener noreferrer" class="social-btn insta">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://m.youtube.com/@fit_nessbymk" target="_blank" rel="noopener noreferrer" class="social-btn yt">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube</span>
+            </a>
+            <a href="https://wa.me/923122239413?text=Salam%20Coach%20Murtaza!%20I%20want%20to%20inquire%20about%20your%20fitness%20coaching." target="_blank" rel="noopener noreferrer" class="social-btn wa">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Coaching Programs -->
+  <section class="section" id="programs">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Programs & Services</div>
+        <h2 class="section-title">Choose Your Path To Greatness</h2>
+        <p class="section-desc">Every program is customized to your body type, schedule, and food preferences. No generic cookie-cutter routines.</p>
+      </div>
+
+      <div class="programs-slider-wrapper">
+        <button class="slider-arrow slider-arrow-prev" id="programs-prev" aria-label="Previous Program Card">
+          <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+        </button>
+
+        <div class="programs-grid" id="programs-grid">
+          <!-- Card 1 -->
+          <div class="program-card" id="card-online">
+            <span class="program-badge">Most Popular</span>
+            <h3>Online Coaching & Diet</h3>
+            <p>Complete remote transformation with weekly video check-ins, custom workout splits, progressive overload tracking, and nutrition adaptations.</p>
+            <ul class="program-features">
+              <li>Tailored workout plan (Gym or Home)</li>
+              <li>Customized caloric & macro diet breakdown</li>
+              <li>Weekly weight & measurement check-ins</li>
+              <li>Direct WhatsApp Q&A access to Coach</li>
+            </ul>
+            <a href="#intake" class="btn btn-outline btn-sm program-btn" onclick="selectProgram('Online Coaching', this, event)">Select Online Coaching</a>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="program-card" id="card-physical">
+            <span class="program-badge">Hands-On</span>
+            <h3>Physical In-Gym Training</h3>
+            <p>Private 1-on-1 physical coaching sessions with direct technique critique, biomechanics mastery, injury prevention, and progressive intensity guidance.</p>
+            <ul class="program-features">
+              <li>Live form & biomechanics correction</li>
+              <li>Spotting & progressive overload management</li>
+              <li>Gym induction & equipment mastery</li>
+              <li>Complimentary personalized diet plan</li>
+            </ul>
+            <a href="#intake" class="btn btn-outline btn-sm program-btn" onclick="selectProgram('Physical Gym Training', this, event)">Select Physical Coaching</a>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="program-card" id="card-diet">
+            <span class="program-badge">Targeted</span>
+            <h3>Personal Diet & Nutrition Plan</h3>
+            <p>Structured nutritional plan tailored to your lifestyle, culinary tastes (Halal/Desi/High-Protein/Budget-friendly), and specific metabolic targets.</p>
+            <ul class="program-features">
+              <li>Exact grams of protein, carbs, and fats</li>
+              <li>Grocery shopping list & meal prep tips</li>
+              <li>Dining-out & cheat meal guidance</li>
+              <li>Supplement stack recommendations</li>
+            </ul>
+            <a href="#intake" class="btn btn-outline btn-sm program-btn" onclick="selectProgram('Diet Plan Only', this, event)">Select Diet Plan</a>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="program-card" id="card-recomp">
+            <span class="program-badge">Intensive</span>
+            <h3>12-Week Body Recomp</h3>
+            <p>The ultimate transformation blueprint: drop stubborn body fat while developing athletic, dense muscle tone with IFCA certified protocols.</p>
+            <ul class="program-features">
+              <li>Phase-based periodized training plan</li>
+              <li>Metabolic conditioning & cardio targets</li>
+              <li>Bi-weekly adjustments based on body response</li>
+              <li>Mindset and habit restructuring</li>
+            </ul>
+            <a href="#intake" class="btn btn-outline btn-sm program-btn" onclick="selectProgram('12-Week Transformation', this, event)">Select 12-Week Recomp</a>
+          </div>
+        </div>
+
+        <button class="slider-arrow slider-arrow-next" id="programs-next" aria-label="Next Program Card">
+          <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+
+      <!-- Slider Controls Bar (Arrows & Indicator Dots for Mobile/Tablet) -->
+      <div class="slider-controls-bar" id="programs-controls-bar">
+        <button class="slider-bottom-arrow" id="programs-bottom-prev" aria-label="Previous Program Card">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+          <span>Prev</span>
+        </button>
+
+        <div class="slider-dots" id="programs-slider-dots">
+          <button class="slider-dot active" data-index="0" aria-label="Slide 1: Online Coaching"></button>
+          <button class="slider-dot" data-index="1" aria-label="Slide 2: Physical Gym Training"></button>
+          <button class="slider-dot" data-index="2" aria-label="Slide 3: Personal Diet Plan"></button>
+          <button class="slider-dot" data-index="3" aria-label="Slide 4: 12-Week Body Recomp"></button>
+        </div>
+
+        <button class="slider-bottom-arrow" id="programs-bottom-next" aria-label="Next Program Card">
+          <span>Next</span>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Intake & Assessment Form -->
+  <section class="section intake-section" id="intake">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Client Onboarding</div>
+        <h2 class="section-title">Client Assessment & Goals Intake</h2>
+        <p class="section-desc">Provide your details to receive a customized, confidential personal coaching consultation formulated directly by Coach Murtaza Khan.</p>
+      </div>
+
+      <div class="intake-card">
+        <form id="intake-form">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 20px; font-size: 1.25rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="user-check" style="width:20px;height:20px;"></i> 1. Personal & Contact Information
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="full_name">Full Name *</label>
+              <input type="text" id="full_name" name="full_name" class="form-control" placeholder="e.g. Murtaza Khan" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">WhatsApp / Phone Number *</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. +92 300 9876543" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="e.g. client@example.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" class="form-control" placeholder="e.g. 25" min="14" max="80">
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" class="form-control">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Prefer not to say">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="training_mode">Preferred Coaching Mode</label>
+              <select id="training_mode" name="training_mode" class="form-control">
+                <option value="Online Coaching">Online Coaching (Workouts + Diet)</option>
+                <option value="Physical Gym Training">Physical In-Gym Training (1-on-1)</option>
+                <option value="Diet Plan Only">Custom Diet Plan Only</option>
+                <option value="Hybrid">Hybrid (Online + In-Person Checks)</option>
+              </select>
+            </div>
+          </div>
+
+          <h3 style="font-family: var(--font-heading); margin: 30px 0 20px; font-size: 1.25rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="target" style="width:20px;height:20px;"></i> 2. Body Metrics & Transformation Goals
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fitness_goal">Primary Fitness Goal *</label>
+              <select id="fitness_goal" name="fitness_goal" class="form-control" required>
+                <option value="">Select Primary Goal</option>
+                <option value="Fat Loss & Shred">Fat Loss & Shred</option>
+                <option value="Lean Muscle Mass">Lean Muscle Hypertrophy</option>
+                <option value="Body Recomposition">Body Recomposition (Drop Fat + Gain Muscle)</option>
+                <option value="Strength & Athletic Conditioning">Strength & Athletic Conditioning</option>
+                <option value="Personal Diet & Nutrition Plan">Personalized Diet Plan Only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="current_weight">Current Weight (kg)</label>
+              <input type="number" step="0.1" id="current_weight" name="current_weight" class="form-control" placeholder="e.g. 78.5">
+            </div>
+            <div class="form-group">
+              <label for="target_weight">Target Goal Weight (kg)</label>
+              <input type="number" step="0.1" id="target_weight" name="target_weight" class="form-control" placeholder="e.g. 70.0">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="height">Height</label>
+              <input type="text" id="height" name="height" class="form-control" placeholder="e.g. 5 ft 10 in or 178 cm">
+            </div>
+            <div class="form-group">
+              <label for="experience_level">Gym Experience Level</label>
+              <select id="experience_level" name="experience_level" class="form-control">
+                <option value="Beginner">Beginner (0 - 6 months)</option>
+                <option value="Intermediate">Intermediate (6 months - 2 years)</option>
+                <option value="Advanced">Advanced (2+ years dedicated training)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="preferred_days_per_week">Available Workout Days / Week</label>
+              <select id="preferred_days_per_week" name="preferred_days_per_week" class="form-control">
+                <option value="3">3 Days / Week</option>
+                <option value="4" selected>4 Days / Week</option>
+                <option value="5">5 Days / Week</option>
+                <option value="6">6 Days / Week</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dietary_preference">Dietary Preference</label>
+              <select id="dietary_preference" name="dietary_preference" class="form-control">
+                <option value="Standard Halal Balanced">Standard Halal Balanced</option>
+                <option value="High Protein Focus">High Protein Focus</option>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Low Carb / Keto">Low Carb / Keto</option>
+                <option value="Budget-Friendly Home Meals">Budget-Friendly Home Meals</option>
+              </select>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="injuries_or_medical">Injuries / Joint Pain / Medical Conditions</label>
+              <input type="text" id="injuries_or_medical" name="injuries_or_medical" class="form-control" placeholder="e.g. None, or Lower back tightness, knee pain during deep squats, etc.">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes or Specific Expectations for Coach Murtaza</label>
+            <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="Tell Coach Murtaza what you've struggled with in the past and what you want to achieve..."></textarea>
+          </div>
+
+          <div style="margin-top: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-dim);">
+              <i data-lucide="shield-check" style="width:16px;height:16px;color:var(--accent-emerald);"></i>
+              Confidential client assessment &bull; Direct coach review
+            </div>
+            <button type="submit" class="btn btn-primary btn-glow" id="btn-submit-intake">
+              <i data-lucide="send" style="width:18px;height:18px;"></i> Submit Client Intake Assessment
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video & Motivation Showcase -->
+  <section class="section" style="border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Motivation & Execution</div>
+        <h2 class="section-title">Train With Precision</h2>
+        <p class="section-desc">Form, discipline, intensity, and relentless drive. Follow along on Instagram and YouTube.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div class="program-card" style="text-align: center; padding: 30px;">
+          <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--primary);"><i data-lucide="dumbbell"></i></div>
+          <h3 style="margin-bottom: 8px;">"Destroy From Today 💪📈"</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+            Progressive overload principles and strict form breakdown to stimulate pure hypertrophy without joint compromise.
+          </p>
+          <a href="https://www.instagram.com/fit_nessbymk?bqrl=MTJmaGFuZndsMGpraw==" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            Watch on Instagram Reels
+          </a>
+        </div>
+
+        <div class="program-card" style="text-align: center; padding: 30px;">
+          <div style="font-size: 2.5rem; margin-bottom: 12px; color: #ff0000;"><i data-lucide="play-circle"></i></div>
+          <h3 style="margin-bottom: 8px;">YouTube Workout Tutorials</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+            Deep dives into biomechanics, nutritional myth-busting, and workout programming on Coach Murtaza's YouTube channel.
+          </p>
+          <a href="https://m.youtube.com/@fit_nessbymk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            Visit @fit_nessbymk YouTube
+          </a>
+        </div>
+
+        <div class="program-card" style="text-align: center; padding: 30px;">
+          <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--accent-emerald);"><i data-lucide="zap"></i></div>
+          <h3 style="margin-bottom: 8px;">1-on-1 Physique Transformation</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+            Train physically or online with Coach Murtaza Khan with strict progressive overload and personalized muscle development protocols.
+          </p>
+          <a href="#intake" class="btn btn-outline btn-sm" onclick="selectProgram('Physical Gym Training')">
+            Book Assessment
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal-content">
+      <div class="modal-icon">
+        <i data-lucide="check-circle" style="width:36px;height:36px;"></i>
+      </div>
+      <h3 class="modal-title">Intake Form Submitted!</h3>
+      <p class="modal-desc" id="modal-client-name">
+        Thank you! Your fitness assessment has been received. Coach Murtaza Khan will review your goals and formulate your personalized roadmap.
+      </p>
+
+      <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 0.85rem; text-align: left;" id="modal-details-summary">
+        <!-- populated dynamically -->
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="#" id="btn-whatsapp-chat" target="_blank" class="btn btn-primary" style="background: #25d366; color: #fff;">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> Fast-Track on WhatsApp With Murtaza
+        </a>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="/images/profile_pic.jpg" alt="fit_nessbymk" style="width: 28px; height: 28px; border-radius: 50%;">
+        <span><strong>fit_nessbymk</strong> &bull; Murtaza Khan Coaching &bull; IFCA Certified</span>
+      </div>
+      <div>
+        <span>fit_nessbymk &bull; All Rights Reserved &copy; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Professional WhatsApp Widget -->
+  <div class="wa-floating-widget" id="wa-widget">
+    <!-- Expandable WhatsApp Chat Card -->
+    <div class="wa-chat-card" id="wa-chat-card">
+      <div class="wa-card-header">
+        <div class="wa-avatar-wrap">
+          <img src="/images/profile_pic.jpg" alt="Coach Murtaza Khan" class="wa-avatar" onerror="this.src='/images/profile_pic.jpg'">
+          <span class="wa-online-dot"></span>
+        </div>
+        <div class="wa-header-info">
+          <h4>Coach Murtaza Khan</h4>
+          <p><span class="wa-status-text">Online</span> &bull; Typically replies in 10 mins</p>
+        </div>
+        <button type="button" class="wa-close-btn" id="wa-close-btn" aria-label="Close Chat">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="wa-card-body">
+        <div class="wa-chat-bubble">
+          <p><strong>Salam! 👋</strong> I'm Coach Murtaza Khan (@fit_nessbymk).</p>
+          <p>Ready to build your dream physique or get a customized diet plan? Choose an option below or send your question directly:</p>
+          <span class="wa-chat-time">Just now</span>
+        </div>
+
+        <div class="wa-quick-options">
+          <a href="https://wa.me/923122239413?text=Salam%20Coach%20Murtaza!%20I%20am%20interested%20in%20your%20Online%20Transformation%20Coaching%20program." target="_blank" class="wa-option-chip">
+            <span>🏋️ Online Transformation Coaching</span>
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+          <a href="https://wa.me/923122239413?text=Salam%20Coach%20Murtaza!%20I%20would%20like%20a%20Personalized%20Diet%20%26%20Nutrition%20Plan." target="_blank" class="wa-option-chip">
+            <span>🥗 Customized Diet Plan</span>
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+          <a href="https://wa.me/923122239413?text=Salam%20Coach%20Murtaza!%20I%20want%20to%20inquire%20about%20Physical%20In-Gym%20Training." target="_blank" class="wa-option-chip">
+            <span>💪 1-on-1 Gym Training</span>
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+          <a href="https://wa.me/923122239413?text=Salam%20Coach%20Murtaza!%20I%20am%20ready%20for%20the%2012-Week%20Body%20Recomp." target="_blank" class="wa-option-chip">
+            <span>⚡ 12-Week Body Recomp</span>
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="wa-card-footer">
+        <form id="wa-direct-form" onsubmit="sendCustomWaMessage(event)">
+          <div class="wa-input-group">
+            <input type="text" id="wa-custom-msg" placeholder="Type your inquiry..." autocomplete="off">
+            <button type="submit" class="wa-send-btn" aria-label="Send WhatsApp message">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </div>
+        </form>
+        <div class="wa-number-badge">
+          <span>Official WhatsApp: <strong>0312-2239413</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Circular Trigger Button -->
+    <button type="button" class="wa-trigger-btn" id="wa-trigger-btn" aria-label="Open WhatsApp Chat with Coach Murtaza">
+      <span class="wa-pulse-ring"></span>
+      <span class="wa-unread-badge">1</span>
+      <svg class="wa-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="#ffffff"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      <span class="wa-trigger-label">Chat on WhatsApp</span>
+    </button>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

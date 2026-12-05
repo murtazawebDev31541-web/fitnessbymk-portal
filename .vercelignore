@@ -1,0 +1,10 @@
+node_modules
+pgdata
+assets
+scripts
+.env
+.env.local
+.vercel
+start.bat
+README.md
+*.py

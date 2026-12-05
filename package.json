@@ -1,0 +1,22 @@
+{
+  "name": "fit_nessbymk-portal",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:all": "cmd /c start.bat",
+    "dev": "node server.js",
+    "db:init": "node -e \"require('./db').initDb()\"",
+    "db:view": "node scripts/view_db.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.0.1",
+    "pg": "^8.13.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

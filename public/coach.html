@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coach CRM & Intake Manager | Murtaza Khan (@fit_nessbymk)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Specific CRM styles */
+    .dashboard-header {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 23, 32, 0.7);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 2rem 0;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .metric-card.gold { border-left: 4px solid var(--primary); }
+    .metric-card.cyan { border-left: 4px solid var(--accent-cyan); }
+    .metric-card.green { border-left: 4px solid var(--accent-emerald); }
+    .metric-card.rose { border-left: 4px solid var(--accent-rose); }
+    
+    .metric-value {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .crm-table-container {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+    .crm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .crm-table th {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      padding: 14px 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .crm-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+    .crm-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .status-new { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .status-review { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+    .status-active { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .status-completed { background: rgba(148, 163, 184, 0.2); color: #94a3b8; }
+
+    /* Client Drawer / Modal */
+    .drawer-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .drawer-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      max-width: 650px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand">
+        <img src="/images/profile_pic.jpg" alt="Murtaza Khan" class="brand-avatar" onerror="this.src='/images/profile_pic.jpg'">
+        <div class="brand-text">
+          <h1>Coach Portal</h1>
+          <span class="brand-badge">MURTAZA KHAN &bull; CRM</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="btn btn-outline btn-sm">&larr; Back to Public Portal</a>
+        <button id="btn-export-csv" class="btn btn-outline btn-sm">
+          <i data-lucide="download" style="width:14px;height:14px;"></i> Export CSV
+        </button>
+        <button id="btn-refresh" class="btn btn-primary btn-sm">
+          <i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> Refresh
+        </button>
+        <button id="btn-lock-crm" class="btn btn-outline btn-sm" style="border-color: rgba(244, 63, 94, 0.4); color: #f43f5e;" title="Lock Confidential Portal">
+          <i data-lucide="lock" style="width:14px;height:14px;"></i> Lock Portal
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Storage Connection Banner -->
+  <div style="background: rgba(10, 12, 16, 0.95); border-bottom: 1px solid var(--border); padding: 12px 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <div style="display: flex; align-items: center; gap: 10px; font-size: 0.88rem;">
+        <span id="db-status-dot" style="width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; display: inline-block;"></span>
+        <span id="db-status-text">Client Storage: <strong>Checking sync status...</strong></span>
+      </div>
+      <div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-reconnect-db" style="padding: 4px 10px; font-size: 0.78rem;">
+          <i data-lucide="refresh-cw" style="width:12px;height:12px;"></i> Re-sync Storage
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" style="padding: 2.5rem 0 4rem;">
+    <!-- Welcome Header -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
+      <div>
+        <h1 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 900; text-transform: uppercase;">
+          Client Inquiries & Assessments
+        </h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Track new transformation requests, review client metrics, and initiate coaching plans.
+        </p>
+      </div>
+    </div>
+
+    <!-- Summary Metrics -->
+    <div class="metrics-grid">
+      <div class="metric-card gold">
+        <div class="metric-label">Total Leads Received</div>
+        <div class="metric-value" id="stat-total">0</div>
+      </div>
+      <div class="metric-card cyan">
+        <div class="metric-label">New Leads (Needs Review)</div>
+        <div class="metric-value" id="stat-new">0</div>
+      </div>
+      <div class="metric-card rose">
+        <div class="metric-label">Under Consultation / Review</div>
+        <div class="metric-value" id="stat-review">0</div>
+      </div>
+      <div class="metric-card green">
+        <div class="metric-label">Active Coaching Clients</div>
+        <div class="metric-value" id="stat-active">0</div>
+      </div>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1.5rem; align-items: center;">
+      <div style="flex: 1; min-width: 250px;">
+        <input type="text" id="crm-search" class="form-control" placeholder="Search by client name, phone, or goal...">
+      </div>
+      <div style="width: 180px;">
+        <select id="crm-filter-status" class="form-control">
+          <option value="all">All Statuses</option>
+          <option value="New Lead">New Lead</option>
+          <option value="Under Review">Under Review</option>
+          <option value="Active Client">Active Client</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Clients Table -->
+    <div class="crm-table-container">
+      <table class="crm-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Client Name</th>
+            <th>WhatsApp / Contact</th>
+            <th>Goal</th>
+            <th>Weight / Target</th>
+            <th>Training Mode</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="crm-table-body">
+          <tr>
+            <td colspan="8" style="text-align: center; padding: 30px; color: var(--text-dim);">
+              Loading client records...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Detailed Client View Modal -->
+  <div class="drawer-modal" id="client-modal">
+    <div class="drawer-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+        <div>
+          <h2 id="modal-c-name" style="font-family: var(--font-heading); font-size: 1.5rem;">Client Details</h2>
+          <div id="modal-c-phone" style="color: var(--primary); font-weight: 600;"></div>
+        </div>
+        <button onclick="closeClientModal()" class="btn btn-outline btn-sm">&times; Close</button>
+      </div>
+
+      <div id="modal-c-body" style="font-size: 0.92rem; line-height: 1.8;">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div style="margin-top: 25px; display: flex; gap: 12px; justify-content: flex-end;">
+        <a id="modal-c-whatsapp" href="#" target="_blank" class="btn btn-primary btn-sm" style="background:#25d366; color:#fff;">
+          <i data-lucide="message-circle" style="width:16px;height:16px;"></i> WhatsApp Client
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confidential PIN Protection Modal -->
+  <div class="drawer-modal" id="pin-modal" style="display: flex; position: fixed; inset: 0; background: rgba(10, 12, 16, 0.98); backdrop-filter: blur(24px); z-index: 999999; justify-content: center; align-items: center;">
+    <div class="drawer-box" style="max-width: 420px; width: 90%; text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px 28px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);">
+      <div style="width: 58px; height: 58px; border-radius: 50%; background: rgba(245, 158, 11, 0.12); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; border: 1.5px solid rgba(245, 158, 11, 0.35);">
+        <i data-lucide="shield-check" style="width: 30px; height: 30px;"></i>
+      </div>
+      <h2 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">Confidential Coach Access</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 22px;">
+        This CRM contains confidential client assessments and personal records. Enter your Coach PIN to continue.
+      </p>
+      <div style="margin-bottom: 10px;">
+        <input type="password" id="coach-pin-input" class="form-control" placeholder="Enter Confidential PIN..." autocomplete="off" style="text-align: center; font-size: 1.15rem; letter-spacing: 2px; padding: 12px 16px; border-radius: var(--radius-md);">
+      </div>
+      <div id="pin-error-msg" style="color: #f43f5e; font-size: 0.82rem; font-weight: 600; min-height: 22px; margin-bottom: 12px;"></div>
+      <button type="button" id="btn-submit-pin" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; font-weight: 800;">
+        Unlock Confidential CRM
+      </button>
+      <div style="margin-top: 18px;">
+        <a href="/" style="color: var(--text-dim); text-decoration: none; font-size: 0.82rem;">&larr; Return to Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/coach.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
