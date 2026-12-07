@@ -90,9 +90,29 @@ const poolConfig = connectionUrl
 
 const pool = skipPgOnServerless ? null : new Pool(poolConfig);
 
+if (pool) {
+    pool.on('error', (err) => {
+        isPgConnected = false;
+        lastPgError = err.message;
+        console.warn('PostgreSQL pool idle error:', err.message);
+    });
+}
+
 let isPgConnected = false;
 let lastPgError = skipPgOnServerless ? 'No cloud DATABASE_URL configured; using serverless cache.' : null;
 let initPromise = null;
+
+function toNullableInt(val) {
+    if (val === undefined || val === null || val === '') return null;
+    const n = parseInt(val, 10);
+    return Number.isFinite(n) ? n : null;
+}
+
+function toNullableFloat(val) {
+    if (val === undefined || val === null || val === '') return null;
+    const n = parseFloat(val);
+    return Number.isFinite(n) ? n : null;
+}
 
 async function connectPg() {
     if (!pool) {
@@ -108,8 +128,9 @@ async function initDb() {
         lastPgError = 'No cloud DATABASE_URL configured; using serverless cache.';
         return;
     }
+    let client;
     try {
-        const client = await connectPg();
+        client = await connectPg();
         isPgConnected = true;
         lastPgError = null;
         console.log('✅ Connected successfully to PostgreSQL database!');
@@ -135,12 +156,14 @@ async function initDb() {
 
         // Sync any cached leads from offline mode
         await syncFallbackToPg(client);
-        client.release();
     } catch (err) {
         isPgConnected = false;
         lastPgError = err.message;
+        initPromise = null;
         console.warn('⚠️  PostgreSQL connection unavailable (' + err.message + ').');
         console.warn('⚡ Operating with resilient local data store. Submissions will be safely captured and synced once PostgreSQL is running.');
+    } finally {
+        if (client) client.release();
     }
 }
 
@@ -214,14 +237,14 @@ async function createClientIntake(data) {
             ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
             RETURNING *`,
             [
-                data.full_name, data.email || null, data.phone, data.age ? parseInt(data.age, 10) : null,
+                data.full_name, data.email || null, data.phone, toNullableInt(data.age),
                 data.gender || null, data.fitness_goal,
-                data.current_weight ? parseFloat(data.current_weight) : null,
-                data.target_weight ? parseFloat(data.target_weight) : null,
+                toNullableFloat(data.current_weight),
+                toNullableFloat(data.target_weight),
                 data.height || null, data.activity_level || null,
                 data.training_mode || 'Online Coaching', data.experience_level || 'Beginner',
                 data.dietary_preference || 'Standard', data.injuries_or_medical || null,
-                data.preferred_days_per_week ? parseInt(data.preferred_days_per_week, 10) : 4,
+                toNullableInt(data.preferred_days_per_week) || 4,
                 data.notes || null, 'New Lead', now
             ]
         );
@@ -239,18 +262,18 @@ async function createClientIntake(data) {
             full_name: data.full_name,
             email: data.email || '',
             phone: data.phone,
-            age: data.age ? parseInt(data.age, 10) : null,
+            age: toNullableInt(data.age),
             gender: data.gender || '',
             fitness_goal: data.fitness_goal,
-            current_weight: data.current_weight ? parseFloat(data.current_weight) : null,
-            target_weight: data.target_weight ? parseFloat(data.target_weight) : null,
+            current_weight: toNullableFloat(data.current_weight),
+            target_weight: toNullableFloat(data.target_weight),
             height: data.height || '',
             activity_level: data.activity_level || '',
             training_mode: data.training_mode || 'Online Coaching',
             experience_level: data.experience_level || 'Beginner',
             dietary_preference: data.dietary_preference || 'Standard',
             injuries_or_medical: data.injuries_or_medical || '',
-            preferred_days_per_week: data.preferred_days_per_week ? parseInt(data.preferred_days_per_week, 10) : 4,
+            preferred_days_per_week: toNullableInt(data.preferred_days_per_week) || 4,
             notes: data.notes || '',
             status: 'New Lead',
             created_at: now.toISOString(),
@@ -437,6 +460,7 @@ function checkHealth() {
 module.exports = {
     pool,
     initDb,
+    ensureDbInitialized,
     createClientIntake,
     getAllClients,
     updateClientStatus,

@@ -147,7 +147,8 @@ app.get('/api/stats', requireCoachAuth, async (req, res) => {
 });
 
 // 5. Database Health & Retry Reconnection
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+    await db.ensureDbInitialized();
     res.json(db.checkHealth());
 });
 
