@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initIntakeForm();
   initProgramCards();
-  initProgramsSlider();
+  initAllSliders();
   initWhatsAppWidget();
 });
 
@@ -14,7 +14,7 @@ function initProgramCards() {
   let startY = 0;
 
   // Allow clicking anywhere on a card to select it (while distinguishing swipe from tap)
-  document.querySelectorAll('.program-card').forEach(card => {
+  document.querySelectorAll('#programs-grid .program-card').forEach(card => {
     card.addEventListener('pointerdown', (e) => {
       isDragging = false;
       startX = e.clientX;
@@ -36,18 +36,30 @@ function initProgramCards() {
   });
 }
 
-function initProgramsSlider() {
-  const grid = document.getElementById('programs-grid');
-  const prevBtns = [
-    document.getElementById('programs-prev'),
-    document.getElementById('programs-bottom-prev')
-  ].filter(Boolean);
-  const nextBtns = [
-    document.getElementById('programs-next'),
-    document.getElementById('programs-bottom-next')
-  ].filter(Boolean);
-  const dots = document.querySelectorAll('.slider-dot');
-  const cards = document.querySelectorAll('.programs-grid .program-card');
+function initAllSliders() {
+  initCardSlider({
+    gridId: 'programs-grid',
+    prevIds: ['programs-prev', 'programs-bottom-prev'],
+    nextIds: ['programs-next', 'programs-bottom-next'],
+    dotsSelector: '#programs-slider-dots .slider-dot',
+    cardSelector: '#programs-grid .program-card'
+  });
+
+  initCardSlider({
+    gridId: 'showcase-grid',
+    prevIds: ['showcase-prev', 'showcase-bottom-prev'],
+    nextIds: ['showcase-next', 'showcase-bottom-next'],
+    dotsSelector: '#showcase-slider-dots .slider-dot',
+    cardSelector: '#showcase-grid .program-card'
+  });
+}
+
+function initCardSlider({ gridId, prevIds, nextIds, dotsSelector, cardSelector }) {
+  const grid = document.getElementById(gridId);
+  const prevBtns = prevIds.map(id => document.getElementById(id)).filter(Boolean);
+  const nextBtns = nextIds.map(id => document.getElementById(id)).filter(Boolean);
+  const dots = document.querySelectorAll(dotsSelector);
+  const cards = document.querySelectorAll(cardSelector);
 
   if (!grid || !cards.length) return;
 

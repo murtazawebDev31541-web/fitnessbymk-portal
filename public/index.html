@@ -371,39 +371,68 @@
         <p class="section-desc">Form, discipline, intensity, and relentless drive. Follow along on Instagram and YouTube.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-        <div class="program-card" style="text-align: center; padding: 30px;">
-          <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--primary);"><i data-lucide="dumbbell"></i></div>
-          <h3 style="margin-bottom: 8px;">"Destroy From Today 💪📈"</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
-            Progressive overload principles and strict form breakdown to stimulate pure hypertrophy without joint compromise.
-          </p>
-          <a href="https://www.instagram.com/fit_nessbymk?bqrl=MTJmaGFuZndsMGpraw==" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            Watch on Instagram Reels
-          </a>
+      <div class="programs-slider-wrapper">
+        <button class="slider-arrow slider-arrow-prev" id="showcase-prev" aria-label="Previous Showcase Card">
+          <i data-lucide="chevron-left" style="width:20px;height:20px;"></i>
+        </button>
+
+        <div class="programs-grid programs-grid-3" id="showcase-grid">
+          <div class="program-card showcase-card">
+            <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--primary);"><i data-lucide="dumbbell"></i></div>
+            <h3>"Destroy From Today 💪📈"</h3>
+            <p>
+              Progressive overload principles and strict form breakdown to stimulate pure hypertrophy without joint compromise.
+            </p>
+            <a href="https://www.instagram.com/fit_nessbymk?bqrl=MTJmaGFuZndsMGpraw==" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm showcase-btn">
+              Watch on Instagram Reels
+            </a>
+          </div>
+
+          <div class="program-card showcase-card">
+            <div style="font-size: 2.5rem; margin-bottom: 12px; color: #ff0000;"><i data-lucide="play-circle"></i></div>
+            <h3>YouTube Workout Tutorials</h3>
+            <p>
+              Deep dives into biomechanics, nutritional myth-busting, and workout programming on Coach Murtaza's YouTube channel.
+            </p>
+            <a href="https://m.youtube.com/@fit_nessbymk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm showcase-btn">
+              Visit @fit_nessbymk YouTube
+            </a>
+          </div>
+
+          <div class="program-card showcase-card">
+            <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--accent-emerald);"><i data-lucide="zap"></i></div>
+            <h3>1-on-1 Physique Transformation</h3>
+            <p>
+              Train physically or online with Coach Murtaza Khan with strict progressive overload and personalized muscle development protocols.
+            </p>
+            <a href="#intake" class="btn btn-outline btn-sm showcase-btn" onclick="selectProgram('Physical Gym Training')">
+              Book Assessment
+            </a>
+          </div>
         </div>
 
-        <div class="program-card" style="text-align: center; padding: 30px;">
-          <div style="font-size: 2.5rem; margin-bottom: 12px; color: #ff0000;"><i data-lucide="play-circle"></i></div>
-          <h3 style="margin-bottom: 8px;">YouTube Workout Tutorials</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
-            Deep dives into biomechanics, nutritional myth-busting, and workout programming on Coach Murtaza's YouTube channel.
-          </p>
-          <a href="https://m.youtube.com/@fit_nessbymk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            Visit @fit_nessbymk YouTube
-          </a>
+        <button class="slider-arrow slider-arrow-next" id="showcase-next" aria-label="Next Showcase Card">
+          <i data-lucide="chevron-right" style="width:20px;height:20px;"></i>
+        </button>
+      </div>
+
+      <!-- Slider Controls Bar (Arrows & Indicator Dots for Mobile/Tablet) -->
+      <div class="slider-controls-bar" id="showcase-controls-bar">
+        <button class="slider-bottom-arrow" id="showcase-bottom-prev" aria-label="Previous Showcase Card">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+          <span>Prev</span>
+        </button>
+
+        <div class="slider-dots" id="showcase-slider-dots">
+          <button class="slider-dot active" data-index="0" aria-label="Slide 1: Instagram Reels"></button>
+          <button class="slider-dot" data-index="1" aria-label="Slide 2: YouTube Workout Tutorials"></button>
+          <button class="slider-dot" data-index="2" aria-label="Slide 3: 1-on-1 Physique Transformation"></button>
         </div>
 
-        <div class="program-card" style="text-align: center; padding: 30px;">
-          <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--accent-emerald);"><i data-lucide="zap"></i></div>
-          <h3 style="margin-bottom: 8px;">1-on-1 Physique Transformation</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
-            Train physically or online with Coach Murtaza Khan with strict progressive overload and personalized muscle development protocols.
-          </p>
-          <a href="#intake" class="btn btn-outline btn-sm" onclick="selectProgram('Physical Gym Training')">
-            Book Assessment
-          </a>
-        </div>
+        <button class="slider-bottom-arrow" id="showcase-bottom-next" aria-label="Next Showcase Card">
+          <span>Next</span>
+          <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+        </button>
       </div>
     </div>
   </section>

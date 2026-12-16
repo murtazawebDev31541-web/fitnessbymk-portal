@@ -627,6 +627,27 @@ body {
   gap: 24px;
 }
 
+.programs-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.programs-grid .program-card.showcase-card {
+  text-align: center;
+  padding: 30px;
+  cursor: default;
+}
+
+.programs-grid .program-card.showcase-card h3 {
+  justify-content: center;
+  text-align: center;
+  min-height: 3.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.programs-grid .program-card.showcase-card p {
+  min-height: 4.6rem;
+}
+
 .slider-arrow {
   display: none;
 }
@@ -664,7 +685,8 @@ body {
   transform: translateY(-5px);
 }
 
-.program-btn {
+.program-btn,
+.showcase-btn {
   width: 100%;
   margin-top: auto;
   font-weight: 700;
