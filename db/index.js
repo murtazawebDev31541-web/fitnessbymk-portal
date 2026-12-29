@@ -143,13 +143,9 @@ async function initDb() {
             console.log('✅ PostgreSQL Schema initialized (tables ready).');
         }
 
-        // Run seed if core or new tables are empty (idempotent DO block per table)
-        const countRes = await client.query(`
-            SELECT
-                (SELECT COUNT(*) FROM client_intakes)::int AS intakes_count,
-                (SELECT COUNT(*) FROM payment_records)::int AS payments_count
-        `);
-        if (countRes.rows[0].intakes_count === 0 || countRes.rows[0].payments_count === 0) {
+        // Run seed if table is empty
+        const countRes = await client.query('SELECT COUNT(*) FROM client_intakes');
+        if (parseInt(countRes.rows[0].count, 10) === 0) {
             const seedPath = path.join(__dirname, 'seed.sql');
             if (fs.existsSync(seedPath)) {
                 const seedSql = fs.readFileSync(seedPath, 'utf8');
@@ -461,24 +457,6 @@ function checkHealth() {
     };
 }
 
-async function getDatabaseTables() {
-    await ensureDbInitialized();
-    const client = await connectPg();
-    try {
-        const res = await client.query(
-            `SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name`
-        );
-        const tables = [];
-        for (const row of res.rows) {
-            const countRes = await client.query(`SELECT COUNT(*)::int AS row_count FROM "${row.table_name}"`);
-            tables.push({ table: row.table_name, rows: countRes.rows[0].row_count });
-        }
-        return { success: true, totalTables: tables.length, tables };
-    } finally {
-        client.release();
-    }
-}
-
 module.exports = {
     pool,
     initDb,
@@ -487,6 +465,5 @@ module.exports = {
     getAllClients,
     updateClientStatus,
     getStats,
-    checkHealth,
-    getDatabaseTables
+    checkHealth
 };
