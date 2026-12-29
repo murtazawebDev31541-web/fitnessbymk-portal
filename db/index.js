@@ -143,9 +143,13 @@ async function initDb() {
             console.log('✅ PostgreSQL Schema initialized (tables ready).');
         }
 
-        // Run seed if table is empty
-        const countRes = await client.query('SELECT COUNT(*) FROM client_intakes');
-        if (parseInt(countRes.rows[0].count, 10) === 0) {
+        // Run seed if core or new tables are empty (idempotent DO block per table)
+        const countRes = await client.query(`
+            SELECT
+                (SELECT COUNT(*) FROM client_intakes)::int AS intakes_count,
+                (SELECT COUNT(*) FROM payment_records)::int AS payments_count
+        `);
+        if (countRes.rows[0].intakes_count === 0 || countRes.rows[0].payments_count === 0) {
             const seedPath = path.join(__dirname, 'seed.sql');
             if (fs.existsSync(seedPath)) {
                 const seedSql = fs.readFileSync(seedPath, 'utf8');
