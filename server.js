@@ -161,6 +161,15 @@ app.post('/api/db/retry', requireCoachAuth, async (req, res) => {
     }
 });
 
+app.get('/api/db/tables', requireCoachAuth, async (req, res) => {
+    try {
+        const result = await db.getDatabaseTables();
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
+
 // 6. Verify Coach PIN & Generate Confidential Session Token
 app.post('/api/auth/verify-pin', (req, res) => {
     const { pin } = req.body;

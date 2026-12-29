@@ -461,6 +461,24 @@ function checkHealth() {
     };
 }
 
+async function getDatabaseTables() {
+    await ensureDbInitialized();
+    const client = await connectPg();
+    try {
+        const res = await client.query(
+            `SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name`
+        );
+        const tables = [];
+        for (const row of res.rows) {
+            const countRes = await client.query(`SELECT COUNT(*)::int AS row_count FROM "${row.table_name}"`);
+            tables.push({ table: row.table_name, rows: countRes.rows[0].row_count });
+        }
+        return { success: true, totalTables: tables.length, tables };
+    } finally {
+        client.release();
+    }
+}
+
 module.exports = {
     pool,
     initDb,
@@ -469,5 +487,6 @@ module.exports = {
     getAllClients,
     updateClientStatus,
     getStats,
-    checkHealth
+    checkHealth,
+    getDatabaseTables
 };
